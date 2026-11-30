@@ -7,7 +7,7 @@ body {
 }
 
 .scene {
-    --size: 160px;
+    --size: min(68vw, 240px);
     --half: calc(var(--size) / 2);
     width: var(--size);
     height: var(--size);
@@ -46,4 +46,8 @@ body {
 @keyframes spin {
     from { transform: rotateX(-20deg) rotateY(0deg); }
     to   { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cube { animation: none; }
 }
